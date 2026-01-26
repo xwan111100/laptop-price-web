@@ -11,23 +11,28 @@ app = Flask(__name__, template_folder="templates")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 model = joblib.load(os.path.join(BASE_DIR, "laptop_price_pipeline.pkl"))
 
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     prediction = None
 
     if request.method == "POST":
-        input_data = pd.DataFrame([{
-            "Brand": request.form["brand"],
-            "TypeName": request.form["type_name"],
-            "Inches": float(request.form["inches"]),
-            "ScreenResolution": request.form["screen"],
-            "CPU": request.form["cpu"],
-            "RAM": request.form["ram"],
-            "Memory": request.form["memory"],
-            "GPU": request.form["gpu"],
-            "OS": request.form["os"],
-            "Weight": float(request.form["weight"]),
-        }])
+        input_data = pd.DataFrame(
+            [
+                {
+                    "Brand": request.form["brand"],
+                    "TypeName": request.form["type_name"],
+                    "Inches": float(request.form["inches"]),
+                    "ScreenResolution": request.form["screen"],
+                    "CPU": request.form["cpu"],
+                    "RAM": request.form["ram"],
+                    "Memory": request.form["memory"],
+                    "GPU": request.form["gpu"],
+                    "OS": request.form["os"],
+                    "Weight": float(request.form["weight"]),
+                }
+            ]
+        )
 
         prediction = model.predict(input_data)[0]
 
